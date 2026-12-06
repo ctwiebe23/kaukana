@@ -86,8 +86,8 @@ The inital words-per-minute rate. Defaults to 150.
 # IMPLEMENTATION
 
 The program is portable between Linux, Windows, and Mac. It is rather simple,
-and so choice of framework or GUI library should be made to ensure snappy
-performance and respect of the user's RAM.
+and so choice of framework / GUI library was made to ensure snappy performance
+and respect of the user's RAM.
 
 ## READABILITY
 
