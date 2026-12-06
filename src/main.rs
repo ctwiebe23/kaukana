@@ -65,8 +65,10 @@ const BAR_HEIGHT: f32 = 4.0;
 //     Some(include_bytes!("../assets/MyFont.ttf"))
 // ============================================================================
 
-const CUSTOM_PROPORTIONAL: Option<&'static [u8]> = None;
-const CUSTOM_MONOSPACE: Option<&'static [u8]> = None;
+const CUSTOM_PROPORTIONAL: Option<&'static [u8]> =
+    Some(include_bytes!("../data/RobotoSlab-VariableFont_wght.ttf"));
+const CUSTOM_MONOSPACE: Option<&'static [u8]> =
+    Some(include_bytes!("../data/essential-pragmatapro_400.otf"));
 
 fn setup_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
