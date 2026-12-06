@@ -66,6 +66,13 @@ for which mode you are in.
 Press escape or Q to close the window. Press R to restart the document and
 return to PREP. Press F to full screen the window.
 
+Keyboard equivalents to mouse inputs are:
+
+1. Left click = Enter = J = L = Down Arrow = Right Arrow
+1. Right click = Backspace = K = H = Up Arrow = Left Arrow
+1. Mouse scrolling = Plus/Minus
+1. Middle Wheel = Shift (Hold, not toggle)
+
 # FLAGS AND OPTIONS
 
     --font-size SIZE

@@ -574,6 +574,7 @@ struct App {
 
     mode: Mode,
     edit_speed: bool,
+    shift_down: bool,
     font_size: f32,
     wpm: f32,
 
@@ -605,6 +606,7 @@ impl App {
             words,
             mode: Mode::Prep,
             edit_speed: false,
+            shift_down: false,
             font_size,
             wpm,
             pos: 0.0,
@@ -677,7 +679,30 @@ impl App {
     }
 
     fn handle_input(&mut self, ctx: &egui::Context) {
-        let (left, right, middle, wheel, quit, pause, restart, full, moved) = ctx.input(|i| {
+        let (
+            click_l,
+            click_r,
+            middle,
+            wheel,
+            quit,
+            pause,
+            restart,
+            full,
+            moved,
+            enter,
+            back,
+            plus,
+            minus,
+            shift,
+            h,
+            j,
+            k,
+            l,
+            left,
+            down,
+            up,
+            right,
+        ) = ctx.input(|i| {
             (
                 i.pointer.button_pressed(PointerButton::Primary),
                 i.pointer.button_pressed(PointerButton::Secondary),
@@ -688,12 +713,27 @@ impl App {
                 i.key_pressed(Key::R),
                 i.key_pressed(Key::F),
                 i.pointer.delta() != egui::Vec2::ZERO,
+                i.key_pressed(Key::Enter),
+                i.key_pressed(Key::Backspace),
+                i.key_pressed(Key::Plus) || i.key_pressed(Key::Equals),
+                i.key_pressed(Key::Minus),
+                i.modifiers.shift,
+                i.key_pressed(Key::H),
+                i.key_pressed(Key::J),
+                i.key_pressed(Key::K),
+                i.key_pressed(Key::L),
+                i.key_pressed(Key::ArrowLeft),
+                i.key_pressed(Key::ArrowDown),
+                i.key_pressed(Key::ArrowUp),
+                i.key_pressed(Key::ArrowRight),
             )
         });
-
-        if moved || left || right || middle {
+        if moved || click_l || click_r || middle {
             self.last_move = Instant::now();
         }
+        // Enter / Backspace act exactly like left / right click.
+        let go_forward = click_l || enter || l || j || right || down;
+        let go_backward = click_r || back || h || k || left || up;
         if quit {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
@@ -714,14 +754,21 @@ impl App {
         if middle {
             self.edit_speed = !self.edit_speed;
         }
-        if left {
+        // Holding Shift is EDIT SPEED: keydown enters it, keyup leaves it.
+        if shift != self.shift_down {
+            self.shift_down = shift;
+            self.edit_speed = shift;
+        }
+        if go_forward {
             self.click_forward();
         }
-        if right {
+        if go_backward {
             self.click_back();
         }
-        if wheel != 0.0 {
-            let notches = wheel / WHEEL_UNIT;
+        // Wheel up / plus = +1 notch, wheel down / minus = -1 notch.
+        let notches =
+            wheel / WHEEL_UNIT + if plus { 1.0 } else { 0.0 } - if minus { 1.0 } else { 0.0 };
+        if notches != 0.0 {
             if self.edit_speed {
                 self.wpm = (self.wpm + notches * WPM_STEP_PER_NOTCH).clamp(MIN_WPM, MAX_WPM);
             } else {
