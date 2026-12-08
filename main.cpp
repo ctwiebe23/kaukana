@@ -172,6 +172,10 @@ struct App {
             last = y + h / 2;
             if (!started) { first = last; started = true; }
         };
+        // one indent level must fit the widest list marker
+        float gap = px * 0.25f, step = px * 0.8f;
+        for (auto& b : doc)
+            if (!b.mark.empty()) step = std::max(step, width(font(0, px), b.mark) + gap);
         for (auto& b : doc) {
             float hs = b.head == 1 ? 1.3f : b.head == 2 ? 1.18f : b.head == 3 ? 1.08f : 1;
             float bp = px * hs, lh = bp * 1.35f;
@@ -181,8 +185,8 @@ struct App {
                 y += lh + px * 0.6f;
                 continue;
             }
-            float x0 = left + std::min(b.indent * px * 0.8f, column / 3), x = x0, right = left + column;
-            if (!b.mark.empty()) put(font(0, px), b.mark, x0 - px * 0.75f, y, false);
+            float x0 = left + std::min(b.indent * step, column / 3), x = x0, right = left + column;
+            if (!b.mark.empty()) put(font(0, px), b.mark, x0 - width(font(0, px), b.mark) - gap, y, false);
             std::vector<Span> word;
             bool used = false, space = false, counted = false;
             auto newline = [&] { mid(lh); y += lh; x = x0; used = space = false; };
