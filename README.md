@@ -77,7 +77,7 @@ Keyboard equivalents to mouse inputs are:
 
     --font-size SIZE
 
-The initial font size in points. Defaults to 24 point.
+The initial font size in points. Defaults to 52 point.
 
     --wpm RATE
 
@@ -94,6 +94,13 @@ and respect of the user's RAM.
 The background is black and all text or decorations are a dim red, like old
 digital clocks.
 
+To keep the eyes centered, padding is added to the top and bottom of the
+document so that the first and last lines are centered in PREP and FIN.
+
+## FONTS
+
+The program comes bundled with fonts, supporting bold, italics, and monospace.
+
 ## MARKDOWN RENDERING
 
 Markdown styling when converting from raw text into pretty output is rather
@@ -101,7 +108,8 @@ plain. The documents are scripts, not essays or advertisements, and they will be
 read at extreme font sizes from far away.
 
 Headers are not much larger than the base text (max 1.3em) and are instead
-differentiated by bold, italics, underlining, or other methods of emphasis.
+differentiated by bold, italics, underlining, brighter colors, or other methods
+of emphasis.
 
 Code is monospaced but not syntax highlighted.
 
