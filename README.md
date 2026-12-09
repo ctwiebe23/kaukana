@@ -101,6 +101,11 @@ document so that the first and last lines are centered in PREP and FIN.
 
 The program comes bundled with fonts, supporting bold, italics, and monospace.
 
+## ANIMATIONS
+
+There are quick transitions when applying blur or dimming the screen, and
+jumps between document positions are scrolled over a short duration.
+
 ## MARKDOWN RENDERING
 
 Markdown styling when converting from raw text into pretty output is rather
