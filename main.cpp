@@ -456,7 +456,7 @@ struct App {
     };
     blur = approach(blur, state == PAUSE);
     dim = approach(dim, state == FIN);
-    slide *= std::exp(-dt / 0.05f);
+    slide *= std::exp(-dt / 0.08f);
     if (std::fabs(slide) * travel <= 0.5f) {
       slide = 0;
     }
