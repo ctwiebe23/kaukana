@@ -645,6 +645,8 @@ int main(int argc, char** argv)
   bool run = true, speedMode = false;
   float wheel = 0;
   Uint64 last = SDL_GetTicksNS();
+  bool cursorShown = true;
+  Uint64 lastActive = SDL_GetTicksNS();
   while (run) {
     Uint64 now = SDL_GetTicksNS();
     if (a.resized()) {
@@ -676,6 +678,13 @@ int main(int argc, char** argv)
     double before = a.pos;
     for (; have; have = SDL_PollEvent(&e)) {
       bool shift = SDL_GetModState() & SDL_KMOD_SHIFT;
+      if (e.type == SDL_EVENT_MOUSE_MOTION) {
+        lastActive = SDL_GetTicksNS();
+        if (!cursorShown) {
+          SDL_ShowCursor();
+          cursorShown = true;
+        }
+      }
       if (e.type == SDL_EVENT_QUIT) {
         run = false;
       } else if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
@@ -728,6 +737,10 @@ int main(int argc, char** argv)
       }
     }
     a.slide += (float)(before - a.pos); // ease into any jump
+    if (cursorShown && SDL_GetTicksNS() - lastActive > 500000000ull) {
+      SDL_HideCursor();
+      cursorShown = false;
+    }
   }
   TTF_Quit();
   SDL_Quit();

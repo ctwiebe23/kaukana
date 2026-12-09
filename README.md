@@ -35,6 +35,8 @@ the scroll rate and text size.
     148 WPM                         5:34 / 15:16
     [===============                           ]
 
+The mouse cursor is hidden when idle over the window for more than half of a
+second.
 
 ## CONTROLS
 
